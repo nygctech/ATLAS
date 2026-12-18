@@ -1,0 +1,57 @@
+name: Reproducibility question
+description: A result differs between runs, machines or versions, or from a published value
+title: "[Reproducibility] "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some differences are expected, for example between a CPU and a GPU. [REPRODUCIBILITY.md](https://github.com/nygctech/ATLAS/blob/main/REPRODUCIBILITY.md) and [the parameter guide](https://github.com/nygctech/ATLAS/blob/main/docs/parameters.md#random-seeds-and-reproducibility) list them.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What differs?
+      options:
+        - Two runs on the same machine
+        - Runs on different machines or devices
+        - Runs with different ATLAS or package versions
+        - My result and a published figure or table
+    validations:
+      required: true
+  - type: textarea
+    id: compared
+    attributes:
+      label: What did you compare, and what did you find?
+      description: Name the figure, table or attribute (for example `n_topics_` or `theta_`), with both values.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Dataset name or accession, number of locations and genes, and any filtering. Do not attach restricted data.
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: Code
+      description: The complete `ATLASCounts(...)` call with all parameters, including `seed`, `device` and `n_jobs`
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: fitted
+    attributes:
+      label: Fitted attributes
+      description: Values of `n_topics_`, `errors_`, `doc_size_`, `layout_`, `device_` and `n_passes_`
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and hardware
+      description: |
+        Output of `python -c "import atlas, torch, numpy, sklearn; print(atlas.__version__, torch.__version__, numpy.__version__, sklearn.__version__, torch.get_num_threads())"`, the processor, and the GPU if one was used
+      render: text
+    validations:
+      required: true

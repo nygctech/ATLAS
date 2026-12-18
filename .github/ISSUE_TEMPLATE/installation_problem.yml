@@ -1,0 +1,60 @@
+name: Installation problem
+description: ATLAS does not install or import
+title: "[Installation] "
+labels: ["installation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [installation guide](https://github.com/nygctech/ATLAS/blob/main/docs/installation.md) first. It lists the tested versions and the known problems.
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and processor
+      placeholder: "macOS 15 on Apple M2; Ubuntu 24.04 on x86-64"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where should ATLAS run?
+      options:
+        - CPU
+        - NVIDIA GPU
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands you ran
+      description: From the creation of the environment to the error
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error message
+      description: Please remove user names and private paths.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: packages
+    attributes:
+      label: Installed packages
+      description: Output of `pip freeze`
+      render: text
+  - type: textarea
+    id: gpu
+    attributes:
+      label: GPU details (GPU only)
+      description: Output of `nvidia-smi` and of `python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"`
+      render: text

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas"
+dynamic = ["version"]
+description = "ATLAS: a spatial topic model that finds molecular programs in spatial transcriptomics data and maps how they mix."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Craig Fouts" }, { name = "Eva Knežević" }, { name = "Sanja Vicković" }]
+maintainers = [{ name = "Sanja Vicković", email = "sv2701@columbia.edu" }]
+keywords = ["spatial transcriptomics", "topic model", "Visium", "Visium HD", "MERFISH"]
+dependencies = [
+    "joblib",
+    "numpy>=2",
+    "scikit-learn>=1.9",  # fitting fails with older versions
+    "scipy",
+    "torch>=2.13,<2.16",  # PyTorch 2.16 removed torch.jit.script, which PyTorch Geometric 2.8.1 needs at import
+    "torch-geometric>=2.8.1",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+tutorials = ["anndata", "ipykernel", "jupyterlab", "matplotlib", "nbconvert", "pandas", "scanpy"]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/nygctech/ATLAS"
+Issues = "https://github.com/nygctech/ATLAS/issues"
+Changelog = "https://github.com/nygctech/ATLAS/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "atlas.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["atlas", "atlas.*"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]

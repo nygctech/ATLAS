@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use ATLAS, please cite this software. A manuscript reference will be added when it is available."
+type: software
+title: "ATLAS: Adaptable Topic Modeling of Latent Anatomical Structures"
+version: 1.3.1
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/nygctech/ATLAS"
+authors:
+  - family-names: Fouts
+    given-names: Craig
+    affiliation: "Science for Life Laboratory, Department of Immunology, Genetics and Pathology, Uppsala University"
+  - family-names: Knežević
+    given-names: Eva
+    affiliation: "New York Genome Center"
+  - family-names: Vicković
+    given-names: Sanja
+    affiliation: "Science for Life Laboratory, Department of Immunology, Genetics and Pathology, Uppsala University; New York Genome Center; Columbia University"
+contact:
+  - family-names: Vicković
+    given-names: Sanja
+    email: sv2701@columbia.edu
+keywords:
+  - spatial transcriptomics
+  - topic model
+  - Visium
+  - Visium HD
+  - MERFISH

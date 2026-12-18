@@ -1,0 +1,62 @@
+name: "ATLAS"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  # the route of docs/installation.md: versions chosen by pip within the limits of pyproject.toml
+  install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install ATLAS with the CPU version of PyTorch
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "torch>=2.13,<2.16" --index-url https://download.pytorch.org/whl/cpu
+        python -m pip install -e ".[test]"
+    - name: Test with pytest
+      run: |
+        python -m pytest atlas
+
+  # the pinned environment of requirements.txt
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Free disk space (Ubuntu)
+      uses: jlumbroso/free-disk-space@main
+      with:
+        android: true
+        dotnet: true
+        haskell: true
+        large-packages: true
+        docker-images: true
+        preinstalled-runtimes: false
+        swap-storage: false
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        pip install -e . --no-deps
+    - name: Test with pytest
+      run: |
+        pytest atlas
