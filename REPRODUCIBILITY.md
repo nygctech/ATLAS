@@ -8,21 +8,21 @@ This page is for readers who want to repeat analyses of the ATLAS manuscript. To
 |---|---|---|
 | ATLAS package | yes | this repository |
 | Input data | yes, all public | from the original providers: see [Public data](#public-data) |
-| Data needed to reproduce the figures | **not yet** | The authors will deposit them. The Data availability section of the manuscript gives the address. They are not in this repository. |
-| Analysis and figure scripts of the manuscript | not in this repository | see the Code availability section of the manuscript |
+| Data needed to reproduce the figures | **at publication** | Zenodo, [doi:10.5281/zenodo.25411847](https://doi.org/10.5281/zenodo.25411847). The record becomes public when the manuscript is published. The data are not in this repository. |
+| Analysis and figure scripts of the manuscript | **at publication** | the same Zenodo record |
 
-There are two ways to reproduce a result. Until the deposit exists, only the second is open to you:
+There are two ways to reproduce a result. Until the Zenodo record is public, only the second is open to you:
 
 | | What it does | Possible? |
 |---|---|---|
-| **Redraw a figure from stored results** | reads the stored fits and draws or tabulates them | **Not yet.** It needs the deposited data. |
+| **Redraw a figure from stored results** | reads the stored fits and draws or tabulates them | **After publication**, with the files of the Zenodo record. |
 | **Refit the model** | downloads the public data and runs ATLAS again | **Yes**, with the [settings below](#refitting-with-the-settings-of-the-manuscript). A refit gives close but not identical numbers: see [Known limitations](#known-limitations). |
 
 The [tutorials](tutorials/README.md) are the quickest check that ATLAS works on your computer. Tutorial 2 fits the 10x mouse-brain Visium dataset of the manuscript with the package defaults.
 
 ## Software
 
-The manuscript names ATLAS version 1.3.0, and its Methods section gives the software used for each analysis. Version 1.3.1 fits exactly as version 1.3.0: with valid input, every output was bit-identical in the tests of the release. It adds checks of the coordinates. [Installation](docs/installation.md) gives the commands. `requirements.txt` pins the exact versions of the development environment. It is not the environment of the manuscript fits, which the table below gives.
+The manuscript names ATLAS version 1.3.0 (commit fac2457 of the authors' development repository, which is not public; this repository starts at version 1.3.1), and its Methods section gives the software used for each analysis. Version 1.3.1 fits exactly as version 1.3.0: with valid input, every output was bit-identical in the tests of the release. It adds checks of the coordinates. [Installation](docs/installation.md) gives the commands. `requirements.txt` pins the exact versions of the development environment. It is not the environment of the manuscript fits, which the table below gives.
 
 | Purpose | Python | Main versions |
 |---|---|---|
@@ -39,7 +39,9 @@ Download each dataset from its provider. Each provider's terms of use apply.
 | Mouse brain, Visium HD (FFPE) | 10x Genomics, dataset `Visium_HD_Mouse_Brain`, Space Ranger 3.0.0. File addresses start with `https://cf.10xgenomics.com/samples/spatial-exp/3.0.0/Visium_HD_Mouse_Brain/Visium_HD_Mouse_Brain_`; the 10x page of the dataset lists the files. | open |
 | Mouse brain, MERFISH, nine sections | Vizgen MERFISH Mouse Brain Receptor Map, data release V1.0 (May 2021): [request page](https://info.vizgen.com/mouse-brain-map). The files are in Google Cloud Storage under `gs://public-datasets-vizgen-merfish/datasets/mouse_brain_map/BrainReceptorShowcase/`. | needs a Google account: the storage refuses anonymous downloads |
 | Mouse cell types, atlases and anatomy | Allen Brain Cell Atlas, `https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/`: `WMB-taxonomy` (20231215), `WMB-10Xv3` (20230630), `Zhuang-ABCA-1` to `Zhuang-ABCA-3`, `Allen-CCF-2020` | open |
-| Colorectal cancer, Visium HD, five sections | GEO [GSE280318](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280318), samples GSM8594567 to GSM8594571. Tumour periphery and cell-type estimates for each bin: [10XGenomics/HumanColonCancer_VisiumHD](https://github.com/10XGenomics/HumanColonCancer_VisiumHD), commit `df5801c`. | open |
+| Colorectal cancer, Visium HD, five sections, and the Flex single-cell reference | GEO [GSE280318](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280318): Visium HD samples GSM8594567 to GSM8594571; Flex filtered count matrices (`*_count_filtered_feature_bc_matrix.h5`, 32 files) of samples GSM8594533 to GSM8594544. Tumour periphery and cell-type estimates for each bin, and the cell annotation of the Flex reference (`MetaData/SingleCell_MetaData.csv.gz`): [10XGenomics/HumanColonCancer_VisiumHD](https://github.com/10XGenomics/HumanColonCancer_VisiumHD), commit `df5801c`. | open |
+| Colorectal cancer, single-cell cohort, 62 patients | GEO [GSE178341](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178341): count matrix and published cell annotation | open |
+| Colorectal cancer, Visium, 14 sections from seven patients, with pathologist annotation | Zenodo [doi:10.5281/zenodo.7551712](https://doi.org/10.5281/zenodo.7551712) | open |
 | Human prefrontal cortex, Visium, 12 sections with layer annotations | [spatialLIBD](http://research.libd.org/spatialLIBD/) | open |
 | Human cortex, layer markers | Allen Institute, [Human Multiple Cortical Areas SMART-seq](https://portal.brain-map.org/atlases-and-data/rnaseq/human-multiple-cortical-areas-smart-seq) | open |
 
@@ -94,7 +96,7 @@ For the small Visium section, the [tutorials](tutorials/README.md) give times me
 ## Known limitations
 
 - **A refit does not repeat a fit exactly.** Numbers change in the last digits, and sometimes the number of programs changes, with the processor type, the number of threads, a CPU against a GPU, and the versions of PyTorch and scikit-learn. [Random seeds and reproducibility](docs/parameters.md#random-seeds-and-reproducibility) says what to expect.
-- **The data needed to reproduce the figures are not deposited yet.** Until they are, the figures and tables cannot be redrawn without refitting, and the simulation benchmark cannot be repeated on the same simulated tissues.
+- **The data needed to reproduce the figures become public only at publication** (Zenodo, [doi:10.5281/zenodo.25411847](https://doi.org/10.5281/zenodo.25411847)). Until then, the figures and tables cannot be redrawn without refitting, and the simulation benchmark cannot be repeated on the same simulated tissues.
 - **The MERFISH data need a Google account.** We cannot redistribute them.
 - **GPU driver versions were not recorded** for the fits of the manuscript. Run times depend on the card and the computer.
 - **One annotation of the colorectal sections is not released.** No reported result needs it.
